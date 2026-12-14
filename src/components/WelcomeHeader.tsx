@@ -5,6 +5,8 @@ import { motion } from 'framer-motion';
 import { Sun, Cloud, CloudRain, CloudSnow, CloudLightning } from 'lucide-react';
 import { UVGauge } from './UVGauge';
 import { wmoToCondition } from '@/lib/utils';
+import { SantaHat } from './SantaHat';
+import { useHoliday } from './useHoliday';
 
 interface WeatherState {
   temp: number;
@@ -18,11 +20,14 @@ interface WelcomeHeaderProps {
   lat: number;
   lon: number;
   timezone: string;
+  holidayThemeEnabled: boolean;
 }
 
-export function WelcomeHeader({ lat, lon, timezone }: WelcomeHeaderProps) {
+export function WelcomeHeader({ lat, lon, timezone, holidayThemeEnabled }: WelcomeHeaderProps) {
   const [time, setTime] = useState<Date | null>(null);
   const [weather, setWeather] = useState<WeatherState | null>(null);
+
+  const isHoliday = useHoliday(holidayThemeEnabled, timezone) !== null;
 
   useEffect(() => {
     const updateTime = () => setTime(new Date());
@@ -73,11 +78,14 @@ export function WelcomeHeader({ lat, lon, timezone }: WelcomeHeaderProps) {
     <motion.div
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="w-full flex items-center justify-between px-4 py-6"
+      className={`w-full flex items-center justify-between px-4 pb-6 ${isHoliday ? 'pt-16' : 'pt-6'}`}
     >
       {/* Left: Clock + Date */}
       <div className="flex flex-col">
-        <div className="text-[7rem] font-bold text-white tracking-tight tabular-nums leading-none">
+        <div className="relative w-fit text-[7rem] font-bold text-white tracking-tight tabular-nums leading-none">
+          {isHoliday && (
+            <SantaHat className="absolute right-0 bottom-[calc(100%-0.6rem)] h-[4.55rem] w-[67%] drop-shadow-lg" />
+          )}
           {time.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: timezone })}
         </div>
         <div className="text-white/60 text-xl uppercase tracking-widest font-medium mt-3">

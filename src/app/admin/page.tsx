@@ -497,6 +497,18 @@ export default function AdminPage() {
           />
         </Section>
 
+        {/* Holiday Theme */}
+        <Section
+          title="Holiday Theme"
+          description="Winter background, falling snow, string lights and a countdown, shown from December 15 to January 2."
+        >
+          <Toggle
+            checked={config.holidayTheme.enabled}
+            onChange={v => setConfig({ ...config, holidayTheme: { enabled: v } })}
+            label="Use the holiday theme in season"
+          />
+        </Section>
+
         {/* Stock Ticker */}
         <Section
           title="Stock Ticker"

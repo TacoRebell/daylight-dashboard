@@ -29,6 +29,9 @@ export interface DashboardConfig {
   familyGoals: {
     enabled: boolean;
   };
+  holidayTheme: {
+    enabled: boolean;
+  };
   display: {
     upcomingEventsCount: number;
     celebrationsCount: number;
@@ -71,6 +74,9 @@ const DEFAULT_CONFIG: DashboardConfig = {
     enabled: false,
   },
   familyGoals: {
+    enabled: true,
+  },
+  holidayTheme: {
     enabled: true,
   },
   display: {
@@ -160,6 +166,12 @@ export function sanitizeConfig(input: unknown): DashboardConfig {
         typeof asRecord(parsed.familyGoals).enabled === 'boolean'
           ? (asRecord(parsed.familyGoals).enabled as boolean)
           : d.familyGoals.enabled,
+    },
+    holidayTheme: {
+      enabled:
+        typeof asRecord(parsed.holidayTheme).enabled === 'boolean'
+          ? (asRecord(parsed.holidayTheme).enabled as boolean)
+          : d.holidayTheme.enabled,
     },
     display: {
       upcomingEventsCount: coerceDisplayCount(display.upcomingEventsCount, d.display.upcomingEventsCount),

@@ -7,6 +7,7 @@ import { AutoRefresh } from "@/components/AutoRefresh";
 import { getStocks } from "@/lib/stocks";
 import { readConfig } from "@/lib/config";
 import { ScreenWipe } from "@/components/ScreenWipe";
+import { HolidayTheme } from "@/components/HolidayTheme";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +32,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const stocks = await getStocks();
-  const { connectivity } = readConfig();
+  const { connectivity, holidayTheme, primaryLocation } = readConfig();
 
   return (
     <html lang="en">
@@ -41,6 +42,7 @@ export default async function RootLayout({
       >
         <AutoRefresh />
         <BackgroundLayer />
+        <HolidayTheme enabled={holidayTheme.enabled} timezone={primaryLocation.timezone} />
         
         {/* The ScreenWipe sits here so it can overlay EVERYTHING (z-index 9999) */}
         <ScreenWipe />

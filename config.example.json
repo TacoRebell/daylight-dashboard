@@ -34,6 +34,9 @@
   "familyGoals": {
     "enabled": true
   },
+  "holidayTheme": {
+    "enabled": true
+  },
   "display": {
     "upcomingEventsCount": 4,
     "celebrationsCount": 3

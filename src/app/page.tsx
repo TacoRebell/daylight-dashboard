@@ -13,6 +13,7 @@ import { TripPlanner } from "@/components/TripPlanner";
 import { getFamilyGoals, getQuotes } from "@/lib/sheets";
 import { getAnniversaries, getTrips, getUpcomingEvents } from "@/lib/google";
 import { readConfig } from "@/lib/config";
+import { HolidayCountdown } from "@/components/HolidayCountdown";
 
 export const dynamic = 'force-dynamic';
 
@@ -25,6 +26,7 @@ export default async function Home() {
     events: eventsConfig,
     familyGoals: familyGoalsConfig,
     display: displayConfig,
+    holidayTheme: holidayConfig,
   } = config;
 
   const [goals, anniversaries, trips, events, quotes] = await Promise.all([
@@ -45,7 +47,9 @@ export default async function Home() {
             lat={primaryLocation.lat}
             lon={primaryLocation.lon}
             timezone={primaryLocation.timezone}
+            holidayThemeEnabled={holidayConfig.enabled}
           />
+          <HolidayCountdown enabled={holidayConfig.enabled} timezone={primaryLocation.timezone} />
           <div className="w-full">
             <QuoteSection items={quotes} />
           </div>
