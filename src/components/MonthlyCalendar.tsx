@@ -61,7 +61,7 @@ export function MonthlyCalendar({ events = [], celebrations = [], trips = [] }: 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 }}
-      className="bg-white/5 rounded-2xl p-6 backdrop-blur-sm border border-white/10"
+      className="bg-white/5 rounded-2xl p-6 backdrop-blur-sm border border-white/10 snow-cap"
     >
       <div className="flex items-center gap-2 mb-4">
         <CalendarIcon className="size-5 text-blue-400" />

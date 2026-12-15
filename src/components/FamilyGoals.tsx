@@ -27,7 +27,7 @@ export function FamilyGoals({ items = [] }: FamilyGoalsProps) {
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 0.2 }}
-      className="bg-white/5 rounded-2xl p-6 backdrop-blur-sm border border-white/10"
+      className="bg-white/5 rounded-2xl p-6 backdrop-blur-sm border border-white/10 snow-cap"
     >
       <div className="flex items-center gap-2 mb-5">
         <Target className="size-5 text-green-400" />

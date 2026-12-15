@@ -80,3 +80,23 @@ html[data-holiday] main h3 {
   .holiday-flake { display: none; }
   .holiday-bulb { animation: none; }
 }
+
+
+/* Snow resting on the top edge of selected cards (class "snow-cap") */
+.snow-cap {
+  position: relative;
+}
+
+html[data-holiday] .snow-cap::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  right: 16px;
+  height: 31px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 26'><path fill='%23f8fafc' d='M0 12C6 4 14 4 20 9C26 2 40 2 46 8C54 1 66 3 72 9C78 4 90 4 100 12L100 16L88 16Q85 16 84 22Q82 16 72 16L50 16Q47 16 46 24Q44 16 34 16L14 16Q12 16 11 20Q9 16 0 16Z'/></svg>") round no-repeat left top / 120px 31px;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.45));
+  mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  pointer-events: none;
+  z-index: 1;
+}

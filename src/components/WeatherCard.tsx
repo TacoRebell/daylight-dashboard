@@ -110,7 +110,7 @@ export function WeatherCard({ lat, lon, timezone, cityName }: WeatherCardProps) 
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.15 }}
-      className="bg-gradient-to-br from-amber-500/20 to-orange-600/10 rounded-2xl p-6 backdrop-blur-sm border border-white/10"
+      className="bg-gradient-to-br from-amber-500/20 to-orange-600/10 rounded-2xl p-6 backdrop-blur-sm border border-white/10 snow-cap"
     >
       {/* Location Header */}
       <div className="flex items-center gap-2 mb-6">
