@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Music2, MapPin, Ticket } from 'lucide-react';
 import type { LocalArtist } from '@/lib/eventsCarousel';
 
-const CACHE_KEY = 'events_carousel_cache';
+const CACHE_KEY = 'events_carousel_cache_v2';
 const CACHE_TTL = 24 * 60 * 60 * 1000;
 const SLIDE_INTERVAL = 6000;
 
@@ -76,6 +76,7 @@ export function EventsCarousel() {
   const [loading, setLoading] = useState(true);
   const [paused, setPaused] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const imagesRef = useRef(new Map<string, HTMLImageElement>());
 
   useEffect(() => {
     // localStorage isn't available during SSR — this has to run post-mount,
@@ -108,6 +109,18 @@ export function EventsCarousel() {
     intervalRef.current = setInterval(advance, SLIDE_INTERVAL);
     return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
   }, [artists.length, paused, advance]);
+
+  // Cards remount on every slide. Holding a reference to each photo once it has
+  // been shown lets the browser reuse it instead of downloading it again.
+  useEffect(() => {
+    for (let i = 0; i < Math.min(VISIBLE, artists.length); i++) {
+      const url = artists[(offset + i) % artists.length].image?.url;
+      if (!url || imagesRef.current.has(url)) continue;
+      const img = new Image();
+      img.src = url;
+      imagesRef.current.set(url, img);
+    }
+  }, [artists, offset]);
 
   if (loading) {
     return (

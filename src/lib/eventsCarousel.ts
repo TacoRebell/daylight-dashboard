@@ -41,11 +41,10 @@ export interface LocalArtist {
 
 function getBestImage(images: TmImage[]): TmImage | null {
   if (!images?.length) return null
-  return (
-    images.find((img) => img.ratio === '16_9' && img.width >= 640) ??
-    images.find((img) => img.ratio === '16_9') ??
-    images[0]
-  )
+  // Cards are small, so take the smallest 16:9 image that's still at least
+  // 640px wide. Ticketmaster doesn't list images in size order.
+  const wide = images.filter((img) => img.ratio === '16_9').sort((a, b) => a.width - b.width)
+  return wide.find((img) => img.width >= 640) ?? wide.at(-1) ?? images[0]
 }
 
 function nextDate(shows: TmShow[]): string {
